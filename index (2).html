@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Práctica Oral · Spanish Speaking Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: linear-gradient(135deg, #fef3e2 0%, #fde4e4 50%, #ffe4cc 100%);
+    min-height: 100vh;
+    color: #1c1917;
+    padding: 1rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .serif { font-family: 'DM Serif Display', Georgia, serif; }
+  .container { max-width: 640px; margin: 0 auto; }
+  .card {
+    background: white;
+    border-radius: 1rem;
+    border: 2px solid #e7e5e4;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .badge {
+    display: inline-block;
+    background: #e11d48;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+  h1 { font-size: 2.75rem; margin-bottom: 0.25rem; }
+  .header { text-align: center; padding: 1rem 0 1.5rem; }
+  .subtitle { color: #57534e; font-size: 0.95rem; }
+  .label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #78716c;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    font-weight: 700;
+    transition: all 0.15s;
+  }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+  .btn-primary {
+    width: 100%;
+    background: #e11d48;
+    color: white;
+    padding: 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .btn-primary:hover:not(:disabled) { background: #be123c; }
+  .btn-dark {
+    background: #1c1917;
+    color: white;
+    padding: 0.875rem 1.25rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .btn-dark:hover:not(:disabled) { background: #292524; }
+  .btn-ghost {
+    background: white;
+    color: #1c1917;
+    border: 2px solid #d6d3d1;
+    padding: 0.875rem 1.25rem;
+    border-radius: 0.75rem;
+  }
+  .btn-ghost:hover { background: #fafaf9; }
+  .err {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    color: #b91c1c;
+  }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem; padding-top: 0.5rem; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .stats { display: flex; gap: 0.75rem; font-size: 0.875rem; align-items: center; }
+  .stat-good { color: #047857; font-weight: 700; }
+  .stat-progress { color: #78716c; }
+  .link-btn {
+    background: none; color: #57534e; font-size: 0.875rem;
+    display: inline-flex; align-items: center; gap: 0.25rem;
+    font-weight: 500;
+  }
+  .link-btn:hover { color: #1c1917; }
+
+  .topic-tag {
+    display: inline-block;
+    background: #fde4e4;
+    color: #be123c;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+  }
+  .step-dots {
+    display: flex; gap: 0.25rem; margin-bottom: 1rem; justify-content: center;
+  }
+  .step-dot {
+    width: 0.5rem; height: 0.5rem; border-radius: 50%;
+    background: #e7e5e4;
+    transition: all 0.3s;
+  }
+  .step-dot.active { background: #e11d48; width: 1.5rem; border-radius: 999px; }
+  .step-dot.done { background: #6ee7b7; }
+
+  .question-action-row {
+    display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .play-pill {
+    background: #e11d48;
+    color: white;
+    padding: 0.875rem 1.5rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+  }
+  .play-pill:hover:not(:disabled) { background: #be123c; }
+  .play-pill.playing { animation: pulse-rose 1s infinite; }
+  @keyframes pulse-rose {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(225,29,72,0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(225,29,72,0); }
+  }
+  .reveal-pill {
+    background: white;
+    color: #1c1917;
+    border: 2px solid #d6d3d1;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .reveal-pill:hover { background: #fafaf9; }
+
+  .question-text-display {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #fafaf9;
+    border-radius: 0.75rem;
+    border: 1px dashed #d6d3d1;
+    color: #1c1917;
+  }
+  .question-translation {
+    font-size: 0.85rem;
+    color: #78716c;
+    margin-top: 0.5rem;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .mic-area { display: flex; flex-direction: column; align-items: center; padding: 0.5rem 0; }
+  .mic-btn {
+    width: 6rem; height: 6rem;
+    border-radius: 50%;
+    background: #1c1917;
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+  }
+  .mic-btn:hover:not(:disabled) { background: #292524; }
+  .mic-btn.listening {
+    background: #e11d48;
+    animation: pulse-mic 1.2s infinite;
+    transform: scale(1.08);
+  }
+  @keyframes pulse-mic {
+    0%, 100% { box-shadow: 0 8px 20px rgba(225,29,72,0.4); }
+    50% { box-shadow: 0 8px 30px rgba(225,29,72,0.7); }
+  }
+  .mic-hint { font-size: 0.875rem; color: #57534e; margin-top: 0.75rem; text-align: center; }
+  .transcript-box {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #fafaf9;
+    border: 1px solid #e7e5e4;
+    border-radius: 0.75rem;
+    width: 100%;
+  }
+  .transcript-box p { font-style: italic; font-size: 1.05rem; line-height: 1.4; }
+
+  .answer-card {
+    background: #fffbeb;
+    border: 2px solid #fcd34d;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+  .answer-card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem; gap: 0.5rem;
+  }
+  .answer-card-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #78350f;
+  }
+  .answer-text-display {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    padding: 1rem;
+    background: white;
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+    color: #1c1917;
+  }
+
+  .feedback-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  .feedback-actions button { flex: 1; min-width: 140px; }
+
+  .footer-tip { text-align: center; font-size: 0.75rem; color: #78716c; margin-top: 1rem; }
+  .hidden { display: none !important; }
+
+  .mark-row {
+    display: flex; gap: 0.5rem; justify-content: center;
+    margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #fcd34d;
+  }
+  .mark-btn {
+    flex: 1;
+    background: white;
+    border: 2px solid #d6d3d1;
+    padding: 0.625rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    color: #1c1917;
+    display: flex; align-items: center; justify-content: center; gap: 0.375rem;
+  }
+  .mark-btn.got-it { border-color: #6ee7b7; color: #047857; }
+  .mark-btn.got-it:hover { background: #ecfdf5; }
+  .mark-btn.tricky { border-color: #fda4af; color: #be123c; }
+  .mark-btn.tricky:hover { background: #fff1f2; }
+
+  .start-card { text-align: center; }
+  .start-card .topic-list {
+    text-align: left;
+    margin: 1rem 0 1.5rem;
+    background: #fafaf9;
+    border-radius: 0.75rem;
+    padding: 0.5rem 1rem;
+  }
+  .topic-list-item {
+    padding: 0.625rem 0;
+    border-bottom: 1px solid #e7e5e4;
+    font-size: 0.95rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .topic-list-item:last-child { border-bottom: none; }
+  .topic-list-count {
+    font-size: 0.75rem;
+    color: #78716c;
+    background: white;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.375rem;
+  }
+
+  .voice-picker {
+    display: flex; align-items: center; gap: 0.375rem;
+    background: white; border: 1px solid #e7e5e4; border-radius: 0.5rem;
+    padding: 0.25rem 0.5rem; font-size: 0.75rem;
+  }
+  .voice-picker label { color: #78716c; font-weight: 500; }
+  .voice-picker select {
+    border: none; background: none; font-family: inherit;
+    font-size: 0.75rem; color: #1c1917; outline: none; cursor: pointer;
+    max-width: 140px;
+  }
+  .speed-picker {
+    display: flex; align-items: center; gap: 0.375rem;
+    background: white; border: 1px solid #e7e5e4; border-radius: 0.5rem;
+    padding: 0.25rem 0.5rem; font-size: 0.75rem;
+  }
+  .speed-picker label { color: #78716c; font-weight: 500; }
+  .speed-picker input[type="range"] {
+    width: 70px; accent-color: #e11d48;
+  }
+  .speed-value {
+    color: #1c1917; font-weight: 700; min-width: 2.2rem; text-align: right;
+  }
+  .voice-tip {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.8rem;
+    color: #78350f;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+  .voice-tip details summary { cursor: pointer; font-weight: 700; }
+  .voice-tip details[open] summary { margin-bottom: 0.5rem; }
+  .voice-tip ol { margin: 0.25rem 0 0 1.25rem; }
+  .voice-tip li { margin-bottom: 0.2rem; }
+
+  .icon-btn {
+    background: white;
+    border: 1px solid #e7e5e4;
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    color: #57534e;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .icon-btn:hover { background: #fafaf9; color: #1c1917; }
+
+  .edit-topic {
+    background: white;
+    border: 2px solid #e7e5e4;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .edit-topic-head {
+    display: flex; gap: 0.5rem; align-items: center;
+    margin-bottom: 0.75rem;
+  }
+  .edit-topic-name {
+    flex: 1;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    padding: 0.4rem 0.5rem;
+    background: #fafaf9;
+    color: #1c1917;
+    font-family: inherit;
+  }
+  .edit-topic-name:focus {
+    border-color: #e11d48; outline: none; background: white;
+  }
+  .edit-q {
+    background: #fafaf9;
+    border-radius: 0.5rem;
+    padding: 0.625rem;
+    margin-bottom: 0.5rem;
+  }
+  .edit-q-row {
+    display: flex; gap: 0.4rem; align-items: flex-start;
+    margin-bottom: 0.4rem;
+  }
+  .edit-q-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #78716c;
+    width: 1.5rem;
+    padding-top: 0.5rem;
+    flex-shrink: 0;
+  }
+  .edit-q input, .edit-q textarea {
+    flex: 1;
+    border: 1px solid #e7e5e4;
+    border-radius: 0.375rem;
+    padding: 0.4rem 0.5rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    background: white;
+    resize: vertical;
+    color: #1c1917;
+  }
+  .edit-q input:focus, .edit-q textarea:focus {
+    border-color: #e11d48; outline: none;
+  }
+  .edit-q-translation {
+    font-size: 0.75rem;
+    color: #78716c;
+  }
+  .edit-q-actions {
+    display: flex; gap: 0.4rem; justify-content: flex-end;
+    margin-top: 0.4rem;
+  }
+  .edit-q-actions button {
+    background: white;
+    border: 1px solid #e7e5e4;
+    color: #78716c;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+  }
+  .edit-q-actions button:hover { color: #1c1917; }
+  .edit-q-actions .danger:hover { color: #be123c; border-color: #fca5a5; }
+  .edit-topic-actions {
+    display: flex; gap: 0.5rem; justify-content: space-between;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #f5f5f4;
+  }
+  .add-topic-btn, .add-q-btn {
+    background: white;
+    border: 1px dashed #d6d3d1;
+    color: #57534e;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    width: 100%;
+    display: flex; align-items: center; justify-content: center; gap: 0.25rem;
+  }
+  .add-topic-btn:hover, .add-q-btn:hover {
+    border-color: #e11d48; color: #e11d48;
+  }
+  .edit-actions {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 1rem;
+    border-radius: 1rem;
+    border: 2px solid #e7e5e4;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.08);
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .edit-actions button { flex: 1; min-width: 140px; }
+  .reset-link {
+    background: none; color: #be123c; font-size: 0.8rem;
+    text-decoration: underline; padding: 0.5rem;
+    width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 0.5rem; }
+    h1 { font-size: 2.25rem; }
+    .card { padding: 1.25rem; }
+    .question-text-display { font-size: 1.25rem; }
+    .answer-text-display { font-size: 1.2rem; }
+    .voice-picker select { max-width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== START SCREEN ============== -->
+<div id="start-screen" class="container">
+  <div class="header">
+    <span class="badge">¡Vamos!</span>
+    <h1 class="serif">Práctica Oral</h1>
+    <p class="subtitle">Spanish speaking practice · Year 8</p>
+  </div>
+
+  <div class="card start-card">
+    <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Ready to practise?</h2>
+    <p style="color: #57534e; font-size: 0.95rem;">
+      You'll get topics in random order. Within each topic the questions follow on like a real conversation.
+    </p>
+
+    <div class="topic-list" id="topic-list"></div>
+
+    <button id="start-btn" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Start practising
+    </button>
+    <button id="edit-btn" class="icon-btn" style="margin-top: 0.75rem; width: 100%; justify-content: center; padding: 0.625rem;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Edit questions &amp; answers
+    </button>
+    <p class="footer-tip" style="margin-top: 1rem;">
+      Tip: works best in Chrome or Edge · allow mic access when prompted
+    </p>
+  </div>
+</div>
+
+<!-- ============== PRACTICE SCREEN ============== -->
+<div id="practice-screen" class="container hidden">
+  <div class="top-bar">
+    <button class="link-btn" id="reset-btn">← Restart</button>
+    <div class="voice-picker">
+      <label for="voice-select">Voice:</label>
+      <select id="voice-select"></select>
+    </div>
+    <div class="speed-picker">
+      <label for="speed-range">Speed:</label>
+      <input type="range" id="speed-range" min="0.6" max="1.1" step="0.05" value="0.85" />
+      <span class="speed-value" id="speed-value">0.85×</span>
+    </div>
+    <div class="stats">
+      <span class="stat-progress" id="stat-progress">0/0</span>
+    </div>
+  </div>
+
+  <div class="voice-tip" id="voice-tip">
+    <details>
+      <summary>💡 Voice sounding robotic? Tap for a fix</summary>
+      <p>Mac's free <strong>Mónica (Premium)</strong> voice sounds dramatically more natural. To install:</p>
+      <ol>
+        <li>Apple menu → System Settings</li>
+        <li>Accessibility → Spoken Content → System Voice → Manage Voices…</li>
+        <li>Find <strong>Spanish (Spain) → Mónica (Premium)</strong> → tick to download</li>
+        <li>Reload this page and pick it from the Voice dropdown above</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="card">
+    <div style="text-align: center;">
+      <span class="topic-tag" id="topic-tag"></span>
+    </div>
+    <div class="step-dots" id="step-dots"></div>
+
+    <div class="question-action-row">
+      <button class="play-pill" id="play-question">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        Play question
+      </button>
+      <button class="reveal-pill" id="reveal-question">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="reveal-question-text">Show text</span>
+      </button>
+    </div>
+
+    <div class="question-text-display hidden serif" id="question-text"></div>
+    <p class="question-translation hidden" id="question-translation"></p>
+  </div>
+
+  <div class="card">
+    <div class="mic-area">
+      <button class="mic-btn" id="mic-btn">
+        <svg id="mic-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </button>
+      <p class="mic-hint" id="mic-hint">Tap to speak your answer</p>
+
+      <div class="transcript-box hidden" id="transcript-box">
+        <div class="label" style="margin-bottom: 0.25rem;">You said</div>
+        <p id="transcript-text"></p>
+      </div>
+
+      <button class="btn-dark hidden" id="show-answer-btn" style="margin-top: 1rem;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Show teacher's answer
+      </button>
+    </div>
+    <div id="practice-error" class="err hidden"></div>
+  </div>
+
+  <div class="answer-card hidden" id="answer-card">
+    <div class="answer-card-header">
+      <div class="answer-card-title">Teacher's answer</div>
+      <button class="play-pill" id="play-answer" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        Play
+      </button>
+    </div>
+
+    <div class="answer-text-display hidden serif" id="answer-text"></div>
+
+    <button class="reveal-pill" id="reveal-answer" style="width: 100%; justify-content: center;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span id="reveal-answer-text">Show text</span>
+    </button>
+
+    <div class="feedback-actions">
+      <button class="btn-ghost" id="retry-btn">Try again</button>
+      <button class="btn-dark" id="next-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <span id="next-btn-text">Next question</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============== DONE SCREEN ============== -->
+<div id="done-screen" class="container hidden">
+  <div class="header">
+    <span class="badge">¡Bien hecho!</span>
+    <h1 class="serif">All done!</h1>
+    <p class="subtitle" id="done-summary"></p>
+  </div>
+  <div class="card start-card">
+    <p style="margin-bottom: 1rem;">Great work. Want to go again?</p>
+    <button id="again-btn" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      Practise again
+    </button>
+  </div>
+</div>
+
+<!-- ============== EDIT SCREEN ============== -->
+<div id="edit-screen" class="container hidden">
+  <div class="top-bar">
+    <button class="link-btn" id="edit-back-btn">← Back</button>
+    <h2 style="font-size: 1rem; font-weight: 700; margin: 0;">Edit questions</h2>
+    <div style="width: 60px;"></div>
+  </div>
+
+  <div class="voice-tip" style="background: #f0f9ff; border-color: #93c5fd; color: #1e3a8a;">
+    Add or edit topics and questions below. Changes save automatically in this browser. Tap "Save & start" when done.
+  </div>
+
+  <div id="edit-topics"></div>
+
+  <button id="add-topic-btn" class="add-topic-btn" style="margin-top: 0.5rem;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Add new topic
+  </button>
+
+  <div class="edit-actions">
+    <button class="btn-ghost" id="edit-cancel-btn">Cancel</button>
+    <button class="btn-primary" id="edit-save-btn" style="margin-top: 0;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Save changes
+    </button>
+  </div>
+  <button class="reset-link" id="reset-defaults-btn">Reset to original questions</button>
+</div>
+
+<script>
+const DEFAULT_TOPICS = [
+  {
+    name: "Holidays",
+    questions: [
+      { q: "¿Qué hiciste en tus vacaciones de verano el año pasado?", translation: "What did you do in your last summer holidays?", a: "El verano pasado fui a España con mi familia. Fuimos en avión. ¡Qué divertido!" },
+      { q: "¿El último día de tus vacaciones, qué hiciste?", translation: "What did you do on the last day of your holiday?", a: "El último día, por la tarde, fui a la playa y luego al restaurante con mi familia." },
+      { q: "¿Cómo te fue?", translation: "How was it?", a: "Fue divertido porque visité muchas ruinas y no perdí mi pasaporte." }
+    ]
+  },
+  {
+    name: "Mobile phone",
+    questions: [
+      { q: "¿Qué haces con tu móvil?", translation: "What do you do with your mobile?", a: "A veces saco fotos o veo vídeos." }
+    ]
+  },
+  {
+    name: "Music",
+    questions: [
+      { q: "¿Qué tipo de música te gusta?", translation: "What type of music do you like?", a: "Me encanta el rap porque es guay." }
+    ]
+  },
+  {
+    name: "TV programmes",
+    questions: [
+      { q: "¿Qué tipo de programas te gustan?", translation: "What type of programmes do you like?", a: "Me encantan las comedias y los concursos." }
+    ]
+  },
+  {
+    name: "Yesterday",
+    questions: [
+      { q: "¿Qué hiciste ayer?", translation: "What did you do yesterday?", a: "Ayer monté en bici y luego hablé por Skype." }
+    ]
+  },
+  {
+    name: "Drinks",
+    questions: [
+      { q: "¿Qué te gusta beber?", translation: "What do you like to drink?", a: "Me gusta el agua, pero prefiero la leche." },
+      { q: "¿Qué no te gusta beber?", translation: "What don't you like to drink?", a: "No me gusta el café. ¡Qué asco!" }
+    ]
+  },
+  {
+    name: "Food",
+    questions: [
+      { q: "¿Qué te gusta comer?", translation: "What do you like to eat?", a: "Me encantan los caramelos porque son ricos." },
+      { q: "¿Qué no te gusta comer?", translation: "What don't you like to eat?", a: "No me gusta nada el queso." }
+    ]
+  },
+  {
+    name: "Meals",
+    questions: [
+      { q: "¿Qué desayunas?", translation: "What do you have for breakfast?", a: "Desayuno tostadas porque es mi plato favorito." },
+      { q: "¿Qué comes?", translation: "What do you eat for lunch?", a: "Como paella porque es mi plato favorito." },
+      { q: "¿Qué cenas?", translation: "What do you have for dinner?", a: "Ceno patatas fritas porque no como carne." }
+    ]
+  },
+  {
+    name: "Weekend",
+    questions: [
+      { q: "¿Qué haces los fines de semana?", translation: "What do you do at the weekends?", a: "Normalmente monto en bici y juego al golf porque es interesante." },
+      { q: "¿Qué llevas normalmente los fines de semana?", translation: "What do you normally wear at the weekend?", a: "Normalmente llevo una gorra azul, un jersey gris y unos pantalones." },
+      { q: "¿Qué vas a llevar el próximo fin de semana?", translation: "What are you going to wear next weekend?", a: "El próximo fin de semana voy a llevar pantalones blancos." },
+      { q: "¿Qué vas a hacer el fin de semana?", translation: "What are you going to do at the weekend?", a: "Voy a montar en bici y jugar al golf, pero no voy a hablar con mis amigos." },
+      { q: "¿Cómo va a ser?", translation: "What is it going to be like?", a: "Va a ser muy divertido." }
+    ]
+  }
+];
+
+const TOPICS_KEY = 'sp_topics_v1';
+
+function loadTopics() {
+  try {
+    const saved = localStorage.getItem(TOPICS_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_TOPICS));
+}
+
+function saveTopics(topics) {
+  localStorage.setItem(TOPICS_KEY, JSON.stringify(topics));
+}
+
+let TOPICS = loadTopics();
+
+let topicOrder = [];
+let currentTopic = 0;
+let currentStep = 0;
+let totalQuestions = 0;
+let answeredCount = 0;
+let stats = { correct: 0 };
+let isListening = false;
+let transcript = "";
+let recognition = null;
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  recognition = new SR();
+  recognition.lang = 'es-ES';
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  recognition.onresult = (event) => {
+    let final = '', interim = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      if (event.results[i].isFinal) final += event.results[i][0].transcript;
+      else interim += event.results[i][0].transcript;
+    }
+    transcript = final || interim;
+    document.getElementById('transcript-text').textContent = transcript;
+    document.getElementById('transcript-box').classList.remove('hidden');
+  };
+  recognition.onerror = (e) => {
+    showPracticeError('Speech error: ' + e.error + '. Make sure your mic is allowed.');
+    setListening(false);
+  };
+  recognition.onend = () => {
+    setListening(false);
+    if (transcript.trim()) {
+      document.getElementById('show-answer-btn').classList.remove('hidden');
+    }
+  };
+}
+
+function init() {
+  totalQuestions = TOPICS.reduce((sum, t) => sum + t.questions.length, 0);
+  const list = document.getElementById('topic-list');
+  list.innerHTML = '';
+  TOPICS.forEach(t => {
+    const row = document.createElement('div');
+    row.className = 'topic-list-item';
+    const count = t.questions.length;
+    row.innerHTML = '<span>' + t.name + '</span><span class="topic-list-count">' + count + ' ' + (count === 1 ? 'question' : 'questions') + '</span>';
+    list.appendChild(row);
+  });
+}
+init();
+
+function startSession() {
+  topicOrder = TOPICS.map((_, i) => i).sort(() => Math.random() - 0.5);
+  currentTopic = 0;
+  currentStep = 0;
+  answeredCount = 0;
+  stats = { correct: 0 };
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('done-screen').classList.add('hidden');
+  document.getElementById('practice-screen').classList.remove('hidden');
+  showQuestion();
+}
+
+document.getElementById('start-btn').addEventListener('click', startSession);
+document.getElementById('again-btn').addEventListener('click', startSession);
+document.getElementById('reset-btn').addEventListener('click', () => {
+  document.getElementById('practice-screen').classList.add('hidden');
+  document.getElementById('done-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+});
+
+function getCurrent() {
+  const topic = TOPICS[topicOrder[currentTopic]];
+  const item = topic.questions[currentStep];
+  return { topic, item };
+}
+
+function showQuestion() {
+  transcript = '';
+  document.getElementById('transcript-box').classList.add('hidden');
+  document.getElementById('transcript-text').textContent = '';
+  document.getElementById('show-answer-btn').classList.add('hidden');
+  document.getElementById('answer-card').classList.add('hidden');
+  document.getElementById('question-text').classList.add('hidden');
+  document.getElementById('answer-text').classList.add('hidden');
+  document.getElementById('question-translation').classList.add('hidden');
+  document.getElementById('reveal-question-text').textContent = 'Show text';
+  document.getElementById('reveal-answer-text').textContent = 'Show text';
+  hidePracticeError();
+
+  const { topic, item } = getCurrent();
+  document.getElementById('topic-tag').textContent = topic.name;
+  document.getElementById('question-text').textContent = item.q;
+  document.getElementById('question-translation').textContent = item.translation;
+  document.getElementById('answer-text').textContent = item.a;
+
+  const dotsEl = document.getElementById('step-dots');
+  dotsEl.innerHTML = '';
+  topic.questions.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'step-dot';
+    if (i < currentStep) dot.classList.add('done');
+    else if (i === currentStep) dot.classList.add('active');
+    dotsEl.appendChild(dot);
+  });
+
+  const isLastInTopic = currentStep === topic.questions.length - 1;
+  const isLastTopic = currentTopic === topicOrder.length - 1;
+  let nextLabel = 'Next question';
+  if (isLastInTopic && isLastTopic) nextLabel = 'Finish';
+  else if (isLastInTopic) nextLabel = 'Next topic';
+  document.getElementById('next-btn-text').textContent = nextLabel;
+
+  updateStats();
+  setTimeout(() => speak(item.q, document.getElementById('play-question')), 250);
+}
+
+function updateStats() {
+  document.getElementById('stat-progress').textContent = answeredCount + '/' + totalQuestions;
+}
+
+function advance() {
+  answeredCount++;
+  const { topic } = getCurrent();
+  if (currentStep < topic.questions.length - 1) {
+    currentStep++;
+    showQuestion();
+  } else if (currentTopic < topicOrder.length - 1) {
+    currentTopic++;
+    currentStep = 0;
+    showQuestion();
+  } else {
+    showDone();
+  }
+}
+
+function showDone() {
+  document.getElementById('practice-screen').classList.add('hidden');
+  document.getElementById('done-screen').classList.remove('hidden');
+  document.getElementById('done-summary').textContent = 'You got through all ' + totalQuestions + ' questions.';
+}
+
+// ============== VOICE SELECTION ==============
+let bestSpanishVoice = null;
+let userPickedVoiceName = localStorage.getItem('sp_voice') || null;
+
+function getSpanishVoices() {
+  const voices = window.speechSynthesis.getVoices() || [];
+  return voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+}
+
+function pickBestSpanishVoice() {
+  const spanishVoices = getSpanishVoices();
+  if (spanishVoices.length === 0) return null;
+
+  // Honour user's explicit choice if still available
+  if (userPickedVoiceName) {
+    const picked = spanishVoices.find(v => v.name === userPickedVoiceName);
+    if (picked) return picked;
+  }
+
+  // Preference order — pick the clearest, most natural-sounding voice available.
+  // Google's cloud voices are usually the clearest with no download required.
+  // Premium/Enhanced Mac voices win if the user has downloaded them.
+  const namePreferences = [
+    // Google neural voices (Chrome — no download, sound great out of the box)
+    'Google español de España', 'Google español',
+    // Mac premium voices (require user download in System Settings)
+    'Mónica (Premium)', 'Mónica (Enhanced)',
+    'Paulina (Premium)', 'Paulina (Enhanced)',
+    'Jorge (Premium)', 'Jorge (Enhanced)',
+    // Microsoft cloud voices (Edge / Windows)
+    'Microsoft Elvira', 'Microsoft Helena', 'Microsoft Laura', 'Microsoft Sabina',
+    // Default Mac voices (last resort — these are the robotic ones)
+    'Mónica', 'Paulina', 'Jorge', 'Marisol', 'Esperanza',
+    // Generic quality markers
+    'Premium', 'Enhanced', 'Neural'
+  ];
+
+  for (const pref of namePreferences) {
+    const match = spanishVoices.find(v => v.name === pref);
+    if (match) return match;
+  }
+  for (const pref of namePreferences) {
+    const match = spanishVoices.find(v => v.name.includes(pref));
+    if (match) return match;
+  }
+
+  // Prefer Spain Spanish (matches school teaching)
+  const spainVoice = spanishVoices.find(v => v.lang.toLowerCase() === 'es-es');
+  if (spainVoice) return spainVoice;
+
+  return spanishVoices[0];
+}
+
+function populateVoiceSelect() {
+  const select = document.getElementById('voice-select');
+  if (!select) return;
+  const voices = getSpanishVoices();
+  if (voices.length === 0) {
+    select.innerHTML = '<option>(default)</option>';
+    select.disabled = true;
+    return;
+  }
+  select.disabled = false;
+  // Sort: Spain Spanish first, then by name
+  voices.sort((a, b) => {
+    const aIsEs = a.lang.toLowerCase() === 'es-es' ? 0 : 1;
+    const bIsEs = b.lang.toLowerCase() === 'es-es' ? 0 : 1;
+    if (aIsEs !== bIsEs) return aIsEs - bIsEs;
+    return a.name.localeCompare(b.name);
+  });
+  select.innerHTML = '';
+  voices.forEach(v => {
+    const opt = document.createElement('option');
+    opt.value = v.name;
+    // Clean up the label: Name (Country)
+    const country = v.lang.toLowerCase() === 'es-es' ? 'Spain' :
+                    v.lang.toLowerCase() === 'es-mx' ? 'Mexico' :
+                    v.lang.toLowerCase() === 'es-us' ? 'US' :
+                    v.lang.toLowerCase() === 'es-419' ? 'Latin Am.' :
+                    v.lang.split('-')[1] || '';
+    opt.textContent = country ? `${v.name} (${country})` : v.name;
+    select.appendChild(opt);
+  });
+  if (bestSpanishVoice) select.value = bestSpanishVoice.name;
+}
+
+function refreshVoice() {
+  bestSpanishVoice = pickBestSpanishVoice();
+  populateVoiceSelect();
+}
+refreshVoice();
+if (window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = refreshVoice;
+}
+
+document.getElementById('voice-select').addEventListener('change', (e) => {
+  userPickedVoiceName = e.target.value;
+  localStorage.setItem('sp_voice', userPickedVoiceName);
+  bestSpanishVoice = pickBestSpanishVoice();
+  speak('Hola, ¿qué tal?', null);
+});
+
+// Speed slider — saved between sessions
+let speechRate = parseFloat(localStorage.getItem('sp_rate') || '0.85');
+const speedRange = document.getElementById('speed-range');
+const speedValue = document.getElementById('speed-value');
+speedRange.value = speechRate;
+speedValue.textContent = speechRate.toFixed(2) + '×';
+speedRange.addEventListener('input', (e) => {
+  speechRate = parseFloat(e.target.value);
+  speedValue.textContent = speechRate.toFixed(2) + '×';
+  localStorage.setItem('sp_rate', String(speechRate));
+});
+speedRange.addEventListener('change', () => {
+  // Preview the new speed
+  speak('Hola, ¿qué tal?', null);
+});
+
+function speak(text, btnEl) {
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'es-ES';
+  u.rate = speechRate;
+  u.pitch = 1.0;
+  if (!bestSpanishVoice) refreshVoice();
+  if (bestSpanishVoice) u.voice = bestSpanishVoice;
+  if (btnEl) {
+    btnEl.classList.add('playing');
+    u.onend = () => btnEl.classList.remove('playing');
+    u.onerror = () => btnEl.classList.remove('playing');
+  }
+  window.speechSynthesis.speak(u);
+}
+
+document.getElementById('play-question').addEventListener('click', (e) => {
+  speak(getCurrent().item.q, e.currentTarget);
+});
+document.getElementById('reveal-question').addEventListener('click', () => {
+  const el = document.getElementById('question-text');
+  const tr = document.getElementById('question-translation');
+  const lbl = document.getElementById('reveal-question-text');
+  if (el.classList.contains('hidden')) {
+    el.classList.remove('hidden');
+    tr.classList.remove('hidden');
+    lbl.textContent = 'Hide text';
+  } else {
+    el.classList.add('hidden');
+    tr.classList.add('hidden');
+    lbl.textContent = 'Show text';
+  }
+});
+
+document.getElementById('show-answer-btn').addEventListener('click', () => {
+  document.getElementById('answer-card').classList.remove('hidden');
+  setTimeout(() => speak(getCurrent().item.a, document.getElementById('play-answer')), 200);
+  setTimeout(() => {
+    document.getElementById('answer-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+});
+document.getElementById('play-answer').addEventListener('click', (e) => {
+  speak(getCurrent().item.a, e.currentTarget);
+});
+document.getElementById('reveal-answer').addEventListener('click', () => {
+  const el = document.getElementById('answer-text');
+  const lbl = document.getElementById('reveal-answer-text');
+  if (el.classList.contains('hidden')) {
+    el.classList.remove('hidden');
+    lbl.textContent = 'Hide text';
+  } else {
+    el.classList.add('hidden');
+    lbl.textContent = 'Show text';
+  }
+});
+
+document.getElementById('next-btn').addEventListener('click', advance);
+
+document.getElementById('retry-btn').addEventListener('click', () => {
+  transcript = '';
+  document.getElementById('transcript-box').classList.add('hidden');
+  document.getElementById('show-answer-btn').classList.add('hidden');
+  document.getElementById('answer-card').classList.add('hidden');
+  document.getElementById('answer-text').classList.add('hidden');
+  document.getElementById('reveal-answer-text').textContent = 'Show text';
+  setTimeout(() => speak(getCurrent().item.q, document.getElementById('play-question')), 200);
+});
+
+function showPracticeError(msg) {
+  const el = document.getElementById('practice-error');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+function hidePracticeError() { document.getElementById('practice-error').classList.add('hidden'); }
+
+function setListening(on) {
+  isListening = on;
+  const btn = document.getElementById('mic-btn');
+  const icon = document.getElementById('mic-icon');
+  const hint = document.getElementById('mic-hint');
+  if (on) {
+    btn.classList.add('listening');
+    icon.innerHTML = '<line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>';
+    hint.textContent = 'Listening... tap to stop';
+  } else {
+    btn.classList.remove('listening');
+    icon.innerHTML = '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>';
+    hint.textContent = 'Tap to speak your answer';
+  }
+}
+
+document.getElementById('mic-btn').addEventListener('click', () => {
+  if (!recognition) {
+    showPracticeError("Speech recognition isn't supported in this browser. Try Chrome or Edge.");
+    return;
+  }
+  if (isListening) {
+    recognition.stop();
+    setListening(false);
+  } else {
+    transcript = '';
+    document.getElementById('transcript-text').textContent = '';
+    document.getElementById('transcript-box').classList.add('hidden');
+    document.getElementById('show-answer-btn').classList.add('hidden');
+    hidePracticeError();
+    try {
+      recognition.start();
+      setListening(true);
+    } catch (e) {}
+  }
+});
+
+// ============== EDIT SCREEN ==============
+let editingTopics = null;  // working copy while editing
+
+function openEditScreen() {
+  // Deep copy current TOPICS so we can cancel without affecting the live set
+  editingTopics = JSON.parse(JSON.stringify(TOPICS));
+  renderEditScreen();
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('done-screen').classList.add('hidden');
+  document.getElementById('practice-screen').classList.add('hidden');
+  document.getElementById('edit-screen').classList.remove('hidden');
+}
+
+function closeEditScreen() {
+  document.getElementById('edit-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+}
+
+function renderEditScreen() {
+  const container = document.getElementById('edit-topics');
+  container.innerHTML = '';
+  editingTopics.forEach((topic, ti) => {
+    const topicEl = document.createElement('div');
+    topicEl.className = 'edit-topic';
+
+    // Topic header (name + delete topic)
+    const head = document.createElement('div');
+    head.className = 'edit-topic-head';
+    const nameInput = document.createElement('input');
+    nameInput.className = 'edit-topic-name';
+    nameInput.value = topic.name;
+    nameInput.placeholder = 'Topic name';
+    nameInput.addEventListener('input', (e) => { editingTopics[ti].name = e.target.value; });
+    head.appendChild(nameInput);
+
+    const delTopicBtn = document.createElement('button');
+    delTopicBtn.className = 'icon-btn danger';
+    delTopicBtn.title = 'Delete topic';
+    delTopicBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+    delTopicBtn.addEventListener('click', () => {
+      if (confirm(`Delete topic "${topic.name}" and all its questions?`)) {
+        editingTopics.splice(ti, 1);
+        renderEditScreen();
+      }
+    });
+    head.appendChild(delTopicBtn);
+    topicEl.appendChild(head);
+
+    // Questions
+    topic.questions.forEach((qa, qi) => {
+      const qEl = document.createElement('div');
+      qEl.className = 'edit-q';
+
+      const qRow = document.createElement('div');
+      qRow.className = 'edit-q-row';
+      qRow.innerHTML = '<span class="edit-q-label">Q</span>';
+      const qInput = document.createElement('textarea');
+      qInput.rows = 2;
+      qInput.value = qa.q;
+      qInput.placeholder = 'Question in Spanish';
+      qInput.addEventListener('input', (e) => { editingTopics[ti].questions[qi].q = e.target.value; });
+      qRow.appendChild(qInput);
+      qEl.appendChild(qRow);
+
+      const tRow = document.createElement('div');
+      tRow.className = 'edit-q-row';
+      tRow.innerHTML = '<span class="edit-q-label">EN</span>';
+      const tInput = document.createElement('input');
+      tInput.type = 'text';
+      tInput.value = qa.translation || '';
+      tInput.placeholder = 'English translation (optional)';
+      tInput.className = 'edit-q-translation';
+      tInput.addEventListener('input', (e) => { editingTopics[ti].questions[qi].translation = e.target.value; });
+      tRow.appendChild(tInput);
+      qEl.appendChild(tRow);
+
+      const aRow = document.createElement('div');
+      aRow.className = 'edit-q-row';
+      aRow.innerHTML = '<span class="edit-q-label">A</span>';
+      const aInput = document.createElement('textarea');
+      aInput.rows = 2;
+      aInput.value = qa.a;
+      aInput.placeholder = "Teacher's answer in Spanish";
+      aInput.addEventListener('input', (e) => { editingTopics[ti].questions[qi].a = e.target.value; });
+      aRow.appendChild(aInput);
+      qEl.appendChild(aRow);
+
+      const actions = document.createElement('div');
+      actions.className = 'edit-q-actions';
+
+      if (qi > 0) {
+        const upBtn = document.createElement('button');
+        upBtn.title = 'Move up';
+        upBtn.innerHTML = '↑';
+        upBtn.addEventListener('click', () => {
+          const arr = editingTopics[ti].questions;
+          [arr[qi-1], arr[qi]] = [arr[qi], arr[qi-1]];
+          renderEditScreen();
+        });
+        actions.appendChild(upBtn);
+      }
+      if (qi < topic.questions.length - 1) {
+        const downBtn = document.createElement('button');
+        downBtn.title = 'Move down';
+        downBtn.innerHTML = '↓';
+        downBtn.addEventListener('click', () => {
+          const arr = editingTopics[ti].questions;
+          [arr[qi+1], arr[qi]] = [arr[qi], arr[qi+1]];
+          renderEditScreen();
+        });
+        actions.appendChild(downBtn);
+      }
+      const delQBtn = document.createElement('button');
+      delQBtn.className = 'danger';
+      delQBtn.textContent = 'Delete';
+      delQBtn.addEventListener('click', () => {
+        editingTopics[ti].questions.splice(qi, 1);
+        renderEditScreen();
+      });
+      actions.appendChild(delQBtn);
+      qEl.appendChild(actions);
+
+      topicEl.appendChild(qEl);
+    });
+
+    // Add question button
+    const addQBtn = document.createElement('button');
+    addQBtn.className = 'add-q-btn';
+    addQBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add question to this topic';
+    addQBtn.addEventListener('click', () => {
+      editingTopics[ti].questions.push({ q: '', translation: '', a: '' });
+      renderEditScreen();
+    });
+    topicEl.appendChild(addQBtn);
+
+    container.appendChild(topicEl);
+  });
+}
+
+document.getElementById('edit-btn').addEventListener('click', openEditScreen);
+document.getElementById('edit-back-btn').addEventListener('click', closeEditScreen);
+document.getElementById('edit-cancel-btn').addEventListener('click', closeEditScreen);
+
+document.getElementById('add-topic-btn').addEventListener('click', () => {
+  editingTopics.push({ name: 'New topic', questions: [{ q: '', translation: '', a: '' }] });
+  renderEditScreen();
+  // scroll to bottom so the new topic is visible
+  setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 50);
+});
+
+document.getElementById('edit-save-btn').addEventListener('click', () => {
+  // Clean up: remove empty questions and topics with no questions
+  const cleaned = editingTopics
+    .map(t => ({
+      name: (t.name || '').trim() || 'Untitled topic',
+      questions: t.questions.filter(qa => (qa.q || '').trim() && (qa.a || '').trim())
+                            .map(qa => ({
+                              q: qa.q.trim(),
+                              translation: (qa.translation || '').trim(),
+                              a: qa.a.trim()
+                            }))
+    }))
+    .filter(t => t.questions.length > 0);
+
+  if (cleaned.length === 0) {
+    alert("You need at least one topic with at least one complete question and answer.");
+    return;
+  }
+  TOPICS = cleaned;
+  saveTopics(TOPICS);
+  init();   // re-render the topic list on the start screen
+  closeEditScreen();
+});
+
+document.getElementById('reset-defaults-btn').addEventListener('click', () => {
+  if (confirm('Reset everything back to the original 19 questions? This will erase any changes you made.')) {
+    editingTopics = JSON.parse(JSON.stringify(DEFAULT_TOPICS));
+    renderEditScreen();
+  }
+});
+</script>
+</body>
+</html>
